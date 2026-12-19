@@ -915,7 +915,7 @@ export class Game {
   /** Development shortcut: drop straight into a site, as if the coin had sent Rowan there. */
   async jumpTo(place: Place): Promise<void> {
     if (this.travelling) return;
-    this.story = { ...newStoryState(), met: true, coin: place === "house" ? "شیر" : "خط", destination: place, picked: place };
+    this.story = { ...newStoryState(), met: true,coin: place === "house" ? "heads" : "tails", destination: place, picked: place };
     this.beginRound(place);
   }
 
@@ -926,7 +926,7 @@ export class Game {
   async jumpToTrial(...places: Place[]): Promise<void> {
     if (this.travelling || !places.length) return;
     const first = places[0];
-    this.story = { ...newStoryState(), met: true, coin: first === "house" ? "شیر" : "خط", destination: first, picked: first, rounds: [...places] };
+    this.story = { ...newStoryState(),met: true, coin: first === "house" ? "heads" : "tails", destination: first, picked: first, rounds: [...places] };
     for (const place of places) {
       const site = SITES[place];
       const inv = new Investigation(site, this.story);
